@@ -145,8 +145,8 @@ POST y PUT se envían como **form-data** (multipart), porque incluyen una imagen
 ## Pruebas con clientes HTTP
 
 - **Postman** (cliente ligero, sin cuenta): las 16 peticiones se probaron a mano.
-- **Bruno**: la colección está en [`documentacion/bruno_samux`](documentacion/bruno_samux).
-  1. En Bruno: **Open Collection** → elegir la carpeta `documentacion/bruno_samux`.
+- **Bruno**: la colección está en [`evidencia/bruno_samux`](evidencia/bruno_samux).
+  1. En Bruno: **Open Collection** → elegir la carpeta `evidencia/bruno_samux`.
   2. Elegir el entorno **`local`** y escribir la contraseña del personal en el secreto `password`.
   3. **Run Collection** ejecuta las 16 pruebas en orden y comprueba cada código HTTP con `assert`.
 
