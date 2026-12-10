@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block titulo %}SamuX - Iniciar sesión{% endblock %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+        <div class="card">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-2">Ingreso al sistema</h2>
+                <p class="text-center text-muted">Ingresa tu usuario y contraseña</p>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label" for="usuario">Usuario</label>
+                        <input type="text" id="usuario" name="username" class="form-control" placeholder="Ingresa tu usuario" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="clave">Contraseña</label>
+                        <input type="password" id="clave" name="password" class="form-control" placeholder="Ingresa tu contraseña" required>
+                    </div>
+
+                    {% if form.errors %}
+                    <div class="alert alert-danger">Usuario o contraseña incorrectos.</div>
+                    {% endif %}
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-samux">Ingresar</button>
+                    </div>
+                </form>
+
+                <p class="text-center mt-3 mb-0 small">¿No tienes cuenta? <a href="{% url 'registro' %}">Regístrate</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

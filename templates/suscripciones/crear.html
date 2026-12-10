@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block titulo %}SamuX - Nueva suscripción{% endblock %}
+
+{% block contenido %}
+<div class="card">
+    <div class="card-header bg-white">
+        <h4 class="mb-0">Registro de suscripción</h4>
+    </div>
+    <div class="card-body">
+        {% include 'suscripciones/form.html' with boton='Registrar suscripción' %}
+    </div>
+</div>
+{% endblock %}

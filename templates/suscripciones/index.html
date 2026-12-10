@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block titulo %}SamuX - Suscriptores{% endblock %}
+
+{% block contenido %}
+<div class="d-flex align-items-center mb-3">
+    <h3 class="mb-0">Suscriptores</h3>
+    <a class="btn btn-samux ms-auto" href="{% url 'crear' %}"><i class="bi bi-plus-lg"></i> Nueva suscripción</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0 table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Foto</th>
+                    <th>Usuario</th>
+                    <th>Gmail</th>
+                    <th>Teléfono</th>
+                    <th>Plan</th>
+                    <th>Medio de pago</th>
+                    <th>Suscrito desde</th>
+                    <th>Caduca</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for suscripcion in suscripciones %}
+                <tr>
+                    <td>
+                        {% if suscripcion.foto %}
+                        <img class="foto" src="{{ suscripcion.foto.url }}" alt="Foto de {{ suscripcion.usuario }}">
+                        {% else %}
+                        <span class="foto d-inline-flex align-items-center justify-content-center bg-secondary-subtle fw-bold">{{ suscripcion.usuario|first|upper }}</span>
+                        {% endif %}
+                    </td>
+                    <td class="fw-semibold">{{ suscripcion.usuario }}</td>
+                    <td>{{ suscripcion.gmail }}</td>
+                    <td>{{ suscripcion.telefono }}</td>
+                    <td><span class="badge badge-{{ suscripcion.plan.nombre|lower }}">{{ suscripcion.plan.nombre }}</span></td>
+                    <td>{{ suscripcion.get_medio_pago_display|default:"—" }}</td>
+                    <td>
+                        {{ suscripcion.fecha_inicio|date:"d-m-Y" }}
+                        <div class="small text-muted">hace {{ suscripcion.fecha_inicio|timesince }}</div>
+                    </td>
+                    <td>
+                        {{ suscripcion.fecha_caducidad|date:"d-m-Y" }}
+                        {% if suscripcion.fecha_caducidad < hoy %}
+                        <div><span class="badge bg-danger">Vencida</span></div>
+                        {% else %}
+                        <div><span class="badge bg-success">Vigente</span></div>
+                        {% endif %}
+                    </td>
+                    <td class="text-nowrap">
+                        <a class="btn btn-sm btn-outline-primary" href="{% url 'editar' suscripcion.id %}"><i class="bi bi-pencil"></i> Editar</a>
+                        <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalEliminar"
+                                data-usuario="{{ suscripcion.usuario }}" data-url="{% url 'eliminar' suscripcion.id %}">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="text-center text-muted py-4">Todavía no hay suscriptores registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}SamuX{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f2fb; }
+        .navbar { background: #2d1b69; }
+        .marca { font-weight: 800; letter-spacing: .5px; }
+        .marca span { color: #a78bfa; }
+        .btn-samux { background: #6d28d9; color: #fff; border: none; }
+        .btn-samux:hover { background: #5b21b6; color: #fff; }
+        .card { border: none; box-shadow: 0 2px 10px rgba(45, 27, 105, .08); }
+        .plan-destacado { border: 2px solid #6d28d9; }
+        .badge-gratis { background: #64748b; }
+        .badge-plus { background: #2563eb; }
+        .badge-pro { background: #6d28d9; }
+        .foto { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+        footer { color: #6b7280; font-size: .85rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark navbar-expand px-4">
+        <a class="navbar-brand marca" href="{% url 'inicio' %}">Samu<span>X</span></a>
+        <div class="navbar-nav ms-auto align-items-center">
+            {% with pagina=request.resolver_match.url_name %}
+            <a class="nav-link {% if pagina == 'inicio' %}active{% endif %}" href="{% url 'inicio' %}">Inicio</a>
+            {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                <a class="nav-link {% if pagina == 'suscriptores' or pagina == 'crear' or pagina == 'editar' %}active{% endif %}" href="{% url 'suscriptores' %}">Suscriptores</a>
+                <a class="nav-link" href="/admin/"><i class="bi bi-gear"></i> Admin</a>
+                {% else %}
+                <a class="nav-link {% if pagina == 'contratar' %}active{% endif %}" href="{% url 'contratar' %}">Contratar plan</a>
+                <a class="nav-link {% if pagina == 'mis_compras' %}active{% endif %}" href="{% url 'mis_compras' %}">Mis compras</a>
+                {% endif %}
+                <span class="navbar-text ms-3 me-2 text-white-50"><i class="bi bi-person-circle"></i> {{ user.username }}</span>
+                <form action="{% url 'logout' %}" method="post" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-light">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <a class="nav-link {% if pagina == 'registro' %}active{% endif %}" href="{% url 'registro' %}">Registrarse</a>
+                <a class="btn btn-sm btn-outline-light ms-2" href="{% url 'login' %}">Iniciar sesión</a>
+            {% endif %}
+            {% endwith %}
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer class="text-center pb-4">SamuX &copy; 2026 &middot; Acceso a IA por planes</footer>
+
+    <!-- Ventana para confirmar antes de eliminar (la usan la lista y la página de editar) -->
+    <div class="modal fade" id="modalEliminar" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h5><i class="bi bi-exclamation-triangle text-danger"></i> ¿Eliminar suscripción?</h5>
+                    <p class="mb-0">Se eliminará a <b id="usuarioEliminar"></b> y su foto de perfil. Esta acción no se puede deshacer.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <a id="botonEliminar" class="btn btn-danger" href="#">Sí, eliminar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Al abrir la ventana, se copian el usuario y la URL de eliminar del botón que se presionó
+        document.getElementById('modalEliminar').addEventListener('show.bs.modal', function (evento) {
+            var boton = evento.relatedTarget;
+            document.getElementById('usuarioEliminar').textContent = boton.dataset.usuario;
+            document.getElementById('botonEliminar').href = boton.dataset.url;
+        });
+    </script>
+</body>
+</html>

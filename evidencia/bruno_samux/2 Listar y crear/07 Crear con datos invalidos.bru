@@ -1,0 +1,34 @@
+meta {
+  name: 07 Crear con datos invalidos
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/suscripciones/
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+body:multipart-form {
+  usuario: bruno_malo
+  gmail: bruno_malo@hotmail.com
+  fecha_nacimiento: 2001-06-11
+  telefono: 123
+  plan: 1
+  fecha_inicio: 2026-12-07
+  fecha_caducidad: 2027-01-07
+  foto: @file(archivos/foto_prueba.jpg)
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Campos completos pero gmail y teléfono incorrectos: responde mi función validar() con 400.
+}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block titulo %}SamuX - Planes{% endblock %}
+
+{% block contenido %}
+<div class="text-center mb-4">
+    <h1 class="fw-bold">Elige tu plan de IA</h1>
+    <p class="text-muted">SamuX te da acceso a nuestros modelos de inteligencia artificial según el plan que elijas. Todos los planes son mensuales.</p>
+</div>
+
+<div class="row g-4">
+    {% for plan in planes %}
+    <div class="col-md-4">
+        <div class="card h-100 {% if plan.nombre == 'Plus' %}plan-destacado{% endif %}">
+            <div class="card-body d-flex flex-column">
+                <h4>
+                    <span class="badge badge-{{ plan.nombre|lower }}">{{ plan.nombre }}</span>
+                    {% if plan.nombre == 'Plus' %}<span class="badge bg-warning text-dark">Más elegido</span>{% endif %}
+                </h4>
+                <p class="fs-3 fw-bold mb-0">
+                    {% if plan.precio_mensual == 0 %}Gratis{% else %}${{ plan.precio_mensual }}{% endif %}
+                    <small class="fs-6 text-muted fw-normal">/ mes</small>
+                </p>
+                <div class="mt-3 flex-grow-1 text-secondary">{{ plan.descripcion|linebreaks }}</div>
+                {% if user.is_authenticated and not user.is_staff %}
+                    {% if plan.precio_mensual > 0 %}
+                    <a class="btn btn-samux w-100" href="{% url 'contratar' %}?plan={{ plan.id }}">Contratar {{ plan.nombre }}</a>
+                    {% else %}
+                    <span class="btn btn-outline-secondary w-100 disabled">Incluido al registrarte</span>
+                    {% endif %}
+                {% elif not user.is_authenticated %}
+                <a class="btn btn-samux w-100" href="{% url 'registro' %}">Registrarme</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning">Todavía no hay planes. El personal de SamuX debe crearlos en el Admin.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

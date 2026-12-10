@@ -1,0 +1,38 @@
+meta {
+  name: 06 Crear suscripcion
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/suscripciones/
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+body:multipart-form {
+  usuario: bruno_demo
+  gmail: bruno_demo@gmail.com
+  fecha_nacimiento: 2001-06-11
+  telefono: +56911112222
+  plan: 1
+  fecha_inicio: 2026-12-07
+  fecha_caducidad: 2027-01-07
+  foto: @file(archivos/foto_prueba.jpg)
+}
+
+vars:post-response {
+  id: res.body.id
+}
+
+assert {
+  res.status: eq 201
+}
+
+docs {
+  POST con todos los campos y foto: 201 Created. Guarda el id creado en {{id}}.
+}

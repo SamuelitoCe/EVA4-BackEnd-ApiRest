@@ -1,0 +1,23 @@
+meta {
+  name: 05 Listar suscripciones
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/suscripciones/
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  GET con token del personal: 200 con la lista en JSON.
+}

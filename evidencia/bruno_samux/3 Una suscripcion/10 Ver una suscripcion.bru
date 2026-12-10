@@ -1,0 +1,23 @@
+meta {
+  name: 10 Ver una suscripcion
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/suscripciones/{{id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  GET del id creado en la 06: 200.
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 16 Ver la eliminada
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/api/suscripciones/{{id}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+assert {
+  res.status: eq 404
+}
+
+docs {
+  Después del DELETE ya no existe: 404.
+}

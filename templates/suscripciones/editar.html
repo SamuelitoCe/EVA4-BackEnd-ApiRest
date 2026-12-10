@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block titulo %}SamuX - Editar suscripción{% endblock %}
+
+{% block contenido %}
+<div class="card">
+    <div class="card-header bg-white">
+        <h4 class="mb-0">Editar suscripción de {{ formulario.initial.usuario }}</h4>
+    </div>
+    <div class="card-body">
+        {% include 'suscripciones/form.html' with boton='Guardar cambios' %}
+    </div>
+</div>
+{% endblock %}

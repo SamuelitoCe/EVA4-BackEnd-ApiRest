@@ -1,0 +1,15 @@
+# Contraseñas y datos locales: NUNCA se suben
+.env
+
+# Archivos que genera Python solo
+__pycache__/
+*.pyc
+
+# Fotos subidas por los usuarios (datos personales)
+imagenes/
+
+# Base de datos de prueba local (si existiera)
+*.sqlite3
+
+#Documentacion
+documentacion/

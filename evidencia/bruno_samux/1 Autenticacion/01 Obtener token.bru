@@ -1,0 +1,28 @@
+meta {
+  name: 01 Obtener token
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api-token-auth/
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  username: {{usuario_admin}}
+  password: {{password}}
+}
+
+vars:post-response {
+  token: res.body.token
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Pide el token con usuario y contraseña del personal. Guarda el token en la variable {{token}} para las demás peticiones.
+}

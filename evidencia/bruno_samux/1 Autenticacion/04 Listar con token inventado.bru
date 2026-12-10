@@ -1,0 +1,23 @@
+meta {
+  name: 04 Listar con token inventado
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/suscripciones/
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Token abc123inventado
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  Token que no existe en authtoken_token: 401 Token inválido.
+}

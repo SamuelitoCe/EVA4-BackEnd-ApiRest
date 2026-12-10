@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block titulo %}SamuX - Registro de cliente{% endblock %}
+
+{% block contenido %}
+<div class="card">
+    <div class="card-header bg-white">
+        <h4 class="mb-0">Registro de cliente</h4>
+        <small class="text-muted">Al registrarte quedas en el plan Gratis por 30 días. Después puedes contratar Plus o Pro.</small>
+    </div>
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            <div class="row">
+
+                <div class="col-md-6 mb-3 campo">
+                    <label class="form-label fw-semibold" for="id_usuario">Usuario (con este nombre inicias sesión)</label>
+                    {{ formulario.usuario }}
+                    {% for error in formulario.usuario.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    {% if errores.usuario %}<div class="text-danger small">{{ errores.usuario }}</div>{% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3 campo">
+                    <label class="form-label fw-semibold" for="id_gmail">Gmail</label>
+                    {{ formulario.gmail }}
+                    {% for error in formulario.gmail.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    {% if errores.gmail %}<div class="text-danger small">{{ errores.gmail }}</div>{% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3 campo">
+                    <label class="form-label fw-semibold" for="id_contrasena">Contraseña (mínimo 8 caracteres)</label>
+                    {{ formulario.contrasena }}
+                    {% for error in formulario.contrasena.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    {% if errores.contrasena %}<div class="text-danger small">{{ errores.contrasena }}</div>{% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3 campo">
+                    <label class="form-label fw-semibold" for="id_confirmar">Repetir contraseña</label>
+                    {{ formulario.confirmar }}
+                    {% for error in formulario.confirmar.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    {% if errores.confirmar %}<div class="text-danger small">{{ errores.confirmar }}</div>{% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3 campo">
+                    <label class="form-label fw-semibold" for="id_fecha_nacimiento">Fecha de nacimiento</label>
+                    {{ formulario.fecha_nacimiento }}
+                    <div class="form-text">Formato dd/mm/aaaa, por ejemplo 03/02/1998.</div>
+                    {% for error in formulario.fecha_nacimiento.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    {% if errores.fecha_nacimiento %}<div class="text-danger small">{{ errores.fecha_nacimiento }}</div>{% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3 campo">
+                    <label class="form-label fw-semibold" for="id_telefono">Teléfono</label>
+                    {{ formulario.telefono }}
+                    <div class="form-text">Formato +569 seguido de 8 dígitos, por ejemplo +56987654321.</div>
+                    {% for error in formulario.telefono.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    {% if errores.telefono %}<div class="text-danger small">{{ errores.telefono }}</div>{% endif %}
+                </div>
+
+                <div class="col-md-6 mb-3 campo">
+                    <label class="form-label fw-semibold" for="id_foto">Foto de perfil (jpg o png, máx. 2 MB)</label>
+                    {{ formulario.foto }}
+                    {% for error in formulario.foto.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    {% if errores.foto %}<div class="text-danger small">{{ errores.foto }}</div>{% endif %}
+                </div>
+
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+                <button type="submit" class="btn btn-samux"><i class="bi bi-person-plus"></i> Crear mi cuenta</button>
+                <span class="small text-muted ms-2">¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></span>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Le pone las clases de Bootstrap a los inputs que genera Django y marca en rojo los que tienen error
+    document.querySelectorAll('.campo input, .campo select').forEach(function (control) {
+        control.classList.add(control.tagName === 'SELECT' ? 'form-select' : 'form-control');
+        if (control.closest('.campo').querySelector('.text-danger')) {
+            control.classList.add('is-invalid');
+        }
+    });
+</script>
+{% endblock %}

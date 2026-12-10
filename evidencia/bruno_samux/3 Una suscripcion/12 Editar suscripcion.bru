@@ -1,0 +1,35 @@
+meta {
+  name: 12 Editar suscripcion
+  type: http
+  seq: 12
+}
+
+put {
+  url: {{baseUrl}}/api/suscripciones/{{id}}
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+body:multipart-form {
+  usuario: bruno_demo
+  gmail: bruno_demo@gmail.com
+  fecha_nacimiento: 2001-06-11
+  telefono: +56911112222
+  plan: 2
+  fecha_inicio: 2026-12-07
+  fecha_caducidad: 2027-01-07
+  foto: @file(archivos/foto_prueba.jpg)
+  medio_pago: paypal
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  PUT con todos los campos: cambia a plan Plus (2) con PayPal. Responde 200.
+}

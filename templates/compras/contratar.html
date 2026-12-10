@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block titulo %}SamuX - Contratar plan{% endblock %}
+
+{% block contenido %}
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">Contratar plan</h4>
+                <small class="text-muted">Elige el plan y por cuántos meses lo quieres. El pago se registra al confirmar.</small>
+            </div>
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <div class="mb-3 campo">
+                        <label class="form-label fw-semibold" for="id_plan">Plan</label>
+                        {{ formulario.plan }}
+                        {% for error in formulario.plan.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                        {% if errores.plan %}<div class="text-danger small">{{ errores.plan }}</div>{% endif %}
+                    </div>
+
+                    <div class="mb-3 campo">
+                        <label class="form-label fw-semibold" for="id_meses">Meses (de 1 a 12)</label>
+                        {{ formulario.meses }}
+                        {% for error in formulario.meses.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    </div>
+
+                    <div class="mb-3 campo">
+                        <label class="form-label fw-semibold" for="id_medio">Medio de pago</label>
+                        {{ formulario.medio }}
+                        {% for error in formulario.medio.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    </div>
+
+                    <div class="alert alert-light border d-flex justify-content-between align-items-center gap-3">
+                        <span class="text-nowrap">Total a pagar</span>
+                        <strong class="fs-4 text-end" id="total">$0</strong>
+                    </div>
+
+                    <button type="submit" class="btn btn-samux"><i class="bi bi-credit-card"></i> Pagar y contratar</button>
+                    <a class="btn btn-secondary" href="{% url 'mis_compras' %}">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6 class="text-muted mb-3">Tu suscripción actual</h6>
+                <p class="mb-1">Plan: <span class="badge badge-{{ cliente.plan.nombre|lower }}">{{ cliente.plan.nombre }}</span></p>
+                <p class="mb-0">Caduca: <strong>{{ cliente.fecha_caducidad|date:"d-m-Y" }}</strong></p>
+                <p class="small text-muted mt-2 mb-0">Si aún está vigente, los meses que compres se suman desde esa fecha.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <h6 class="text-muted mb-3">Precios</h6>
+                <ul class="list-unstyled mb-0">
+                    {% for plan in planes %}
+                    <li class="d-flex justify-content-between mb-1">
+                        <span><span class="badge badge-{{ plan.nombre|lower }}">{{ plan.nombre }}</span></span>
+                        <span>${{ plan.precio_mensual }} / mes</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Precio mensual de cada plan, para mostrar el total antes de pagar (el total real lo calcula el servidor)
+    var precios = { {% for plan in planes %}"{{ plan.id }}": {{ plan.precio_mensual }}{% if not forloop.last %}, {% endif %}{% endfor %} };
+    var plan = document.getElementById('id_plan');
+    // Django escribe la opción vacía en inglés; se cambia a español
+    plan.querySelector('option[value=""]').textContent = 'Elige un plan';
+    var meses = document.getElementById('id_meses');
+
+    // Si vino desde la página de inicio con ?plan=, se deja ese plan elegido
+    var elegido = new URLSearchParams(location.search).get('plan');
+    if (elegido && !plan.value) { plan.value = elegido; }
+    if (!meses.value) { meses.value = 1; }
+
+    function calcularTotal() {
+        var cajaTotal = document.getElementById('total');
+        var cantidad = parseInt(meses.value);
+        // Fuera de 1 a 12 no se muestra un total: el servidor rechazará la compra igual
+        if (!(cantidad >= 1 && cantidad <= 12)) {
+            cajaTotal.textContent = 'Elige entre 1 y 12 meses';
+            cajaTotal.className = 'fs-6 text-danger text-end';
+            return;
+        }
+        cajaTotal.className = 'fs-4 text-end';
+        var total = (precios[plan.value] || 0) * cantidad;
+        cajaTotal.textContent = '$' + total.toLocaleString('es-CL');
+    }
+    // El campo de meses acepta como máximo 2 dígitos
+    meses.addEventListener('input', function () {
+        if (meses.value.length > 2) { meses.value = meses.value.slice(0, 2); }
+    });
+    plan.addEventListener('change', calcularTotal);
+    meses.addEventListener('input', calcularTotal);
+    calcularTotal();
+
+    // Clases de Bootstrap para los controles que genera Django
+    document.querySelectorAll('.campo input, .campo select').forEach(function (control) {
+        control.classList.add(control.tagName === 'SELECT' ? 'form-select' : 'form-control');
+        if (control.closest('.campo').querySelector('.text-danger')) {
+            control.classList.add('is-invalid');
+        }
+    });
+</script>
+{% endblock %}

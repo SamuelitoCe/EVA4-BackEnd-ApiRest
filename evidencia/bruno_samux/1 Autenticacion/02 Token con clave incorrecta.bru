@@ -1,0 +1,24 @@
+meta {
+  name: 02 Token con clave incorrecta
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api-token-auth/
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  username: {{usuario_admin}}
+  password: claveincorrecta
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Contraseña equivocada: obtain_auth_token responde 400.
+}

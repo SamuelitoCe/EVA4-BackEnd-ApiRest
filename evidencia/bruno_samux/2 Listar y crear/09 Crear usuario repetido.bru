@@ -1,0 +1,34 @@
+meta {
+  name: 09 Crear usuario repetido
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/suscripciones/
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+body:multipart-form {
+  usuario: bruno_demo
+  gmail: bruno_demo@gmail.com
+  fecha_nacimiento: 2001-06-11
+  telefono: +56911112222
+  plan: 1
+  fecha_inicio: 2026-12-07
+  fecha_caducidad: 2027-01-07
+  foto: @file(archivos/foto_prueba.jpg)
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Mismo usuario y gmail de la petición 06: unique=True del modelo responde 400 "Ya existe".
+}

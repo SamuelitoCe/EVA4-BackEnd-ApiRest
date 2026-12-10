@@ -1,0 +1,102 @@
+<form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <div class="row">
+
+        <div class="col-md-6 mb-3 campo">
+            <label class="form-label fw-semibold" for="id_usuario">Usuario</label>
+            {{ formulario.usuario }}
+            {% for error in formulario.usuario.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="col-md-6 mb-3 campo">
+            <label class="form-label fw-semibold" for="id_gmail">Gmail</label>
+            {{ formulario.gmail }}
+            {% for error in formulario.gmail.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            {% if errores.gmail %}<div class="text-danger small">{{ errores.gmail }}</div>{% endif %}
+        </div>
+
+        <div class="col-md-6 mb-3 campo">
+            <label class="form-label fw-semibold" for="id_fecha_nacimiento">Fecha de nacimiento</label>
+            {{ formulario.fecha_nacimiento }}
+            <div class="form-text">Formato dd/mm/aaaa, por ejemplo 03/02/1998.</div>
+            {% for error in formulario.fecha_nacimiento.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            {% if errores.fecha_nacimiento %}<div class="text-danger small">{{ errores.fecha_nacimiento }}</div>{% endif %}
+        </div>
+
+        <div class="col-md-6 mb-3 campo">
+            <label class="form-label fw-semibold" for="id_telefono">Teléfono</label>
+            {{ formulario.telefono }}
+            <div class="form-text">Formato +569 seguido de 8 dígitos, por ejemplo +56987654321.</div>
+            {% for error in formulario.telefono.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            {% if errores.telefono %}<div class="text-danger small">{{ errores.telefono }}</div>{% endif %}
+        </div>
+
+        <div class="col-md-6 mb-3 campo">
+            <label class="form-label fw-semibold" for="id_plan">Plan</label>
+            {{ formulario.plan }}
+            {% for error in formulario.plan.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="col-md-6 mb-3 campo">
+            <label class="form-label fw-semibold" for="id_medio_pago">Medio de pago</label>
+            {{ formulario.medio_pago }}
+            {% for error in formulario.medio_pago.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            {% if errores.medio_pago %}<div class="text-danger small">{{ errores.medio_pago }}</div>{% endif %}
+        </div>
+
+        <div class="col-md-6 mb-3 campo">
+            <label class="form-label fw-semibold" for="id_fecha_inicio">Fecha de inicio de la suscripción</label>
+            {{ formulario.fecha_inicio }}
+            <div class="form-text">Formato dd/mm/aaaa.</div>
+            {% for error in formulario.fecha_inicio.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="col-md-6 mb-3 campo">
+            <label class="form-label fw-semibold" for="id_fecha_caducidad">Fecha de caducidad (próximo pago)</label>
+            {{ formulario.fecha_caducidad }}
+            <div class="form-text">Desde esta fecha la suscripción queda vencida si no paga.</div>
+            {% for error in formulario.fecha_caducidad.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            {% if errores.fecha_caducidad %}<div class="text-danger small">{{ errores.fecha_caducidad }}</div>{% endif %}
+        </div>
+
+        <div class="col-md-6 mb-3 campo">
+            <label class="form-label fw-semibold" for="id_foto">Foto de perfil (jpg o png, máx. 2 MB)</label>
+            {% if formulario.instance.id and formulario.initial.foto %}
+            <div class="d-flex align-items-center gap-3 mb-2">
+                <img class="foto" style="width:60px;height:60px" src="{{ formulario.initial.foto.url }}" alt="Foto actual">
+                <small class="text-muted">Si no eliges otra, se mantiene la foto actual.</small>
+            </div>
+            {% endif %}
+            {{ formulario.foto }}
+            {% for error in formulario.foto.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            {% if errores.foto %}<div class="text-danger small">{{ errores.foto }}</div>{% endif %}
+        </div>
+
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-samux"><i class="bi bi-save"></i> {{ boton }}</button>
+        <a class="btn btn-secondary" href="{% url 'suscriptores' %}">Cancelar</a>
+        {% if formulario.instance.id %}
+        <button type="button" class="btn btn-outline-danger ms-auto" data-bs-toggle="modal" data-bs-target="#modalEliminar"
+                data-usuario="{{ formulario.initial.usuario }}" data-url="{% url 'eliminar' formulario.instance.id %}">
+            <i class="bi bi-trash"></i> Eliminar suscripción
+        </button>
+        {% endif %}
+    </div>
+</form>
+
+<script>
+    // Cambia el texto de la opción vacía del medio de pago (Django la pone en inglés)
+    document.querySelector('#id_medio_pago option[value=""]').textContent = 'Sin medio de pago (solo plan Gratis)';
+    document.querySelector('#id_plan option[value=""]').textContent = 'Elige un plan';
+
+    // Le pone las clases de Bootstrap a los inputs que genera Django
+    document.querySelectorAll('.campo input, .campo select').forEach(function (control) {
+        if (control.type === 'checkbox') return;
+        control.classList.add(control.tagName === 'SELECT' ? 'form-select' : 'form-control');
+        // Si el campo tiene un mensaje de error debajo, se marca en rojo
+        if (control.closest('.campo').querySelector('.text-danger')) {
+            control.classList.add('is-invalid');
+        }
+    });
+</script>

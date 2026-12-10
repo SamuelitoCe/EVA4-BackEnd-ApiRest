@@ -1,0 +1,27 @@
+meta {
+  name: 14 Editar con PATCH
+  type: http
+  seq: 14
+}
+
+patch {
+  url: {{baseUrl}}/api/suscripciones/{{id}}
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+body:multipart-form {
+  telefono: +56999999999
+}
+
+assert {
+  res.status: eq 405
+}
+
+docs {
+  PATCH no está en @api_view([GET, PUT, DELETE]): 405 Method Not Allowed.
+}

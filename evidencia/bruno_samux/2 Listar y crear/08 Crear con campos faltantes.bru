@@ -1,0 +1,27 @@
+meta {
+  name: 08 Crear con campos faltantes
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/suscripciones/
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  Authorization: Token {{token}}
+}
+
+body:multipart-form {
+  usuario: bruno_incompleto
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Solo se envía usuario: is_valid() de DRF responde 400 "Este campo es requerido".
+}

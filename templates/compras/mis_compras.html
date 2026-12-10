@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block titulo %}SamuX - Mis compras{% endblock %}
+
+{% block contenido %}
+{% if mensaje %}
+<div class="alert alert-success"><i class="bi bi-check-circle"></i> {{ mensaje }}</div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">Plan actual</div>
+            <div class="fs-4"><span class="badge badge-{{ cliente.plan.nombre|lower }}">{{ cliente.plan.nombre }}</span></div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">Caduca el</div>
+            <div class="fs-4 fw-semibold">{{ cliente.fecha_caducidad|date:"d-m-Y" }}</div>
+            {% if cliente.fecha_caducidad < hoy %}
+            <span class="badge bg-danger">Vencida</span>
+            {% else %}
+            <span class="badge bg-success">Vigente</span>
+            {% endif %}
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+            <div class="text-muted small">Total pagado</div>
+            <div class="fs-4 fw-semibold">${{ gastado.total__sum|default:0 }}</div>
+        </div></div>
+    </div>
+</div>
+
+<div class="d-flex align-items-center mb-3">
+    <h3 class="mb-0">Mis compras</h3>
+    <a class="btn btn-samux ms-auto" href="{% url 'contratar' %}"><i class="bi bi-plus-lg"></i> Contratar plan</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0 table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>N°</th>
+                    <th>Fecha</th>
+                    <th>Plan</th>
+                    <th>Meses</th>
+                    <th>Medio de pago</th>
+                    <th class="text-end">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for compra in compras %}
+                <tr>
+                    <td>{{ compra.id }}</td>
+                    <td>{{ compra.fecha|date:"d-m-Y" }}</td>
+                    <td><span class="badge badge-{{ compra.plan.nombre|lower }}">{{ compra.plan.nombre }}</span></td>
+                    <td>{{ compra.meses }}</td>
+                    <td>{{ compra.pago.get_medio_display }}</td>
+                    <td class="text-end fw-semibold">${{ compra.total }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">Todavía no has hecho compras.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
